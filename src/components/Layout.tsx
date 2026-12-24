@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { strings } from '../strings'
 import { ErrorBoundary } from './ErrorBoundary'
+import { UpdateBanner } from './UpdateBanner'
 
 const links = [
   { to: '/', label: strings.nav.rooms, Icon: House },
@@ -19,6 +20,7 @@ export function Layout() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col bg-surface sm:shadow-xl">
+      <UpdateBanner />
       <div className="flex flex-1 flex-col">
         {/* The key clears a page error when the user moves to another page. */}
         <ErrorBoundary key={pathname}>

@@ -121,7 +121,7 @@ export const strings = {
     title: 'Litrato ng metro',
     hint: 'Optional. Magsisilbing patunay ng reading.',
     take: 'Kumuha',
-    upload: 'Mag-upload',
+    upload: 'Upload',
     remove: 'Alisin ang litrato',
     processing: 'Inihahanda ang litrato…',
     failed: 'Hindi mabuksan ang litrato. Subukan ang ibang file (JPG o PNG).',

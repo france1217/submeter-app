@@ -113,28 +113,33 @@ function RoomCard({ room, latest }: RoomSummary) {
     <li>
       <Link
         to={`/rooms/${room.id}`}
-        className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-card active:bg-brand-soft"
+        className="block rounded-2xl border border-line bg-white p-4 shadow-card active:bg-brand-soft"
       >
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-lg font-bold">{room.name}</span>
-          <span className="block truncate text-sm text-muted">
-            {room.tenantName || strings.room.vacant}
-          </span>
-          <span className="mt-1 block text-sm text-muted">
-            {text.lastReading}: {formatKwh(previousOf(room, latest).reading)}
-          </span>
+        <span className="flex items-center justify-between gap-2">
+          <span className="min-w-0 text-lg leading-snug font-bold wrap-anywhere">{room.name}</span>
+          <ChevronRight size={20} className="shrink-0 text-muted" aria-hidden />
         </span>
-        {latest ? (
-          <span className="flex shrink-0 flex-col items-end gap-1.5">
-            <span className="text-lg font-bold tabular-nums">
-              {formatPeso(latest.amountCentavos)}
+        <span className="block truncate text-sm text-muted">
+          {room.tenantName || strings.room.vacant}
+        </span>
+        <span className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
+          <span className="text-sm text-muted">
+            {text.lastReading}
+            <span className="block text-base font-semibold text-ink tabular-nums">
+              {formatKwh(previousOf(room, latest).reading)}
             </span>
-            <PaidBadge paid={latest.paidAt !== null} />
           </span>
-        ) : (
-          <span className="shrink-0 text-sm text-muted">{text.noBill}</span>
-        )}
-        <ChevronRight size={20} className="shrink-0 text-muted" aria-hidden />
+          {latest ? (
+            <span className="flex flex-col items-end gap-1">
+              <PaidBadge paid={latest.paidAt !== null} />
+              <span className="text-lg leading-tight font-bold tabular-nums">
+                {formatPeso(latest.amountCentavos)}
+              </span>
+            </span>
+          ) : (
+            <span className="text-sm text-muted">{text.noBill}</span>
+          )}
+        </span>
       </Link>
     </li>
   )

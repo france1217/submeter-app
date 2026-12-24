@@ -18,13 +18,11 @@ export function UsageChart({ months }: { months: MonthUsage[] }) {
 
   return (
     <figure>
-      <figcaption className="flex items-end justify-between gap-3">
-        <span className="text-sm font-semibold">{text.chartTitle}</span>
-        <span className="text-right" aria-live="polite">
-          <span className="block text-xl leading-tight font-bold tabular-nums">
-            {describe(selected)}
-          </span>
-          <span className="block text-sm text-muted">{formatMonth(selected.month)}</span>
+      <figcaption>
+        <span className="block text-sm font-semibold text-muted">{text.chartTitle}</span>
+        <span className="flex items-baseline justify-between gap-3" aria-live="polite">
+          <span className="text-xl font-bold tabular-nums">{describe(selected)}</span>
+          <span className="text-sm text-muted">{formatMonth(selected.month)}</span>
         </span>
       </figcaption>
 
