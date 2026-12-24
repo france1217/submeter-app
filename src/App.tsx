@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { BillPage } from './pages/BillPage'
 import { NewReadingPage } from './pages/NewReadingPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { AddRoomPage, EditRoomPage } from './pages/RoomFormPage'
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="rooms/:id" element={<RoomPage />} />
           <Route path="rooms/:id/edit" element={<EditRoomPage />} />
           <Route path="new-reading" element={<NewReadingPage />} />
+          <Route path="bills/:id" element={<BillPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

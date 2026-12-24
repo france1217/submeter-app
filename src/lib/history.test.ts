@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { monthlyUsage } from './history'
+import { monthlyUsage, niceMax } from './history'
 
 const bill = (readingDate: string, kwhUsed: number) => ({ readingDate, kwhUsed })
 
@@ -27,4 +27,8 @@ test('a month without a reading is null, not zero', () => {
 test('keeps only the latest months', () => {
   const bills = Array.from({ length: 12 }, (_, i) => bill(`2026-${String(i + 1).padStart(2, '0')}-01`, i))
   expect(monthlyUsage(bills, 3).map((entry) => entry.month)).toEqual(['2026-10', '2026-11', '2026-12'])
+})
+
+test('niceMax rounds up to a clean number', () => {
+  expect([0, 7, 10, 90, 101, 340, 420].map(niceMax)).toEqual([10, 10, 10, 100, 200, 400, 500])
 })

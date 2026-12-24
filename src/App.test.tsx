@@ -52,3 +52,36 @@ test('archives and restores a room', async () => {
   await screen.findByRole('heading', { name: 'Room 1' })
   expect(screen.queryByText(/Naka-archive/)).not.toBeInTheDocument()
 })
+
+test('computes live, saves the bill and marks it paid', async () => {
+  render(<App />)
+  await addRoom()
+  await user.click(screen.getAllByRole('link', { name: 'Bagong reading' })[0])
+  await user.type(await screen.findByLabelText('Kasalukuyang reading (kWh)'), '1340')
+  await user.type(screen.getByLabelText('Rate (₱ per kWh)'), '13')
+  expect(screen.getByText('90 kWh')).toBeInTheDocument()
+  expect(screen.getByText('₱1,170.00')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'I-save ang bill' }))
+  await user.click(await screen.findByRole('button', { name: 'Markahan na bayad na' }))
+  expect(await screen.findByText('Bayad na')).toBeInTheDocument()
+  expect(await db.bills.toArray()).toMatchObject([{ kwhUsed: 90, amountCentavos: 117000 }])
+})
+
+test('blocks a lower reading and offers the meter reset option', async () => {
+  render(<App />)
+  await addRoom()
+  await user.click(screen.getAllByRole('link', { name: 'Bagong reading' })[0])
+  await user.type(await screen.findByLabelText('Rate (₱ per kWh)'), '13')
+  await user.type(screen.getByLabelText('Kasalukuyang reading (kWh)'), '40')
+  await user.click(screen.getByRole('button', { name: 'I-save ang bill' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('Mas mababa ang 40')
+  expect(await db.bills.count()).toBe(0)
+
+  await user.click(screen.getByRole('button', { name: 'Pinalitan o na-reset ang metro' }))
+  await user.click(screen.getByRole('button', { name: 'I-save ang bill' }))
+  await screen.findByText('Bagong metro')
+  expect(await db.bills.toArray()).toMatchObject([
+    { meterReset: true, previousReading: 0, amountCentavos: 52000 },
+  ])
+})

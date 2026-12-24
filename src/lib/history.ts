@@ -35,3 +35,11 @@ export function monthlyUsage(
   }
   return result
 }
+
+/** A round axis top at or above the value, so gridline labels are easy to read. */
+export function niceMax(value: number): number {
+  if (value <= 0) return 10
+  const power = 10 ** Math.floor(Math.log10(value))
+  const step = [1, 2, 4, 5, 10].find((entry) => value <= entry * power) ?? 10
+  return step * power
+}
