@@ -2,28 +2,53 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test } from 'vitest'
 import App from './App'
+import { db } from './db/db'
 
-beforeEach(() => {
+const user = userEvent.setup()
+
+beforeEach(async () => {
+  await Promise.all(db.tables.map((table) => table.clear()))
   window.location.hash = '#/'
 })
 
-test('opens on the empty rooms page', () => {
-  render(<App />)
-  expect(screen.getByRole('heading', { name: 'Mga Kwarto' })).toBeInTheDocument()
-  expect(screen.getByText('Wala pang kwarto')).toBeInTheDocument()
-})
+async function addRoom(name = 'Room 1', reading = '1250') {
+  await user.click(await screen.findByRole('link', { name: 'Magdagdag ng kwarto' }))
+  await user.type(screen.getByLabelText('Pangalan ng kwarto'), name)
+  await user.type(screen.getByLabelText('Pangalan ng tenant'), 'Ana')
+  await user.type(screen.getByLabelText('Panimulang reading (kWh)'), reading)
+  await user.click(screen.getByRole('button', { name: 'I-save' }))
+  await screen.findByRole('heading', { name })
+}
 
-test('moves between pages with the bottom menu', async () => {
-  render(<App />)
-  await userEvent.click(screen.getByRole('link', { name: 'Settings' }))
-  expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument()
-  await userEvent.click(screen.getByRole('link', { name: 'Mga Kwarto' }))
-  expect(screen.getByRole('heading', { name: 'Mga Kwarto' })).toBeInTheDocument()
-})
-
-test('an unknown link shows a way back', async () => {
+test('starts empty, and an unknown link shows a way back', async () => {
   window.location.hash = '#/wala-ito'
   render(<App />)
-  await userEvent.click(screen.getByRole('button', { name: 'Bumalik sa Mga Kwarto' }))
-  expect(screen.getByRole('heading', { name: 'Mga Kwarto' })).toBeInTheDocument()
+  await user.click(screen.getByRole('link', { name: 'Bumalik sa mga kwarto' }))
+  expect(await screen.findByText('Wala pang kwarto')).toBeInTheDocument()
+})
+
+test('adds a room, and explains missing fields', async () => {
+  render(<App />)
+  await user.click(await screen.findByRole('link', { name: 'Magdagdag ng kwarto' }))
+  await user.click(screen.getByRole('button', { name: 'I-save' }))
+  expect(screen.getAllByText('Kailangan itong lagyan.')).toHaveLength(2)
+  await user.type(screen.getByLabelText('Pangalan ng kwarto'), 'Room 1')
+  await user.type(screen.getByLabelText('Panimulang reading (kWh)'), '1250')
+  await user.click(screen.getByRole('button', { name: 'I-save' }))
+  expect(await screen.findByText('1,250 kWh')).toBeInTheDocument()
+})
+
+test('archives and restores a room', async () => {
+  render(<App />)
+  await addRoom()
+  await user.click(screen.getByRole('link', { name: 'I-edit' }))
+  await user.click(await screen.findByRole('button', { name: 'I-archive ang kwarto' }))
+  const buttons = screen.getAllByRole('button', { name: 'I-archive ang kwarto' })
+  await user.click(buttons[buttons.length - 1])
+  expect(await screen.findByText('Naka-archive (1)')).toBeInTheDocument()
+  await user.click(screen.getByRole('link', { name: /Room 1/ }))
+  await user.click(await screen.findByRole('link', { name: 'I-edit' }))
+  await user.click(await screen.findByRole('button', { name: 'Ibalik ang kwarto' }))
+  await screen.findByRole('heading', { name: 'Room 1' })
+  expect(screen.queryByText(/Naka-archive/)).not.toBeInTheDocument()
 })

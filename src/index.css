@@ -4,23 +4,37 @@
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --color-brand: #0f4c45;
   --color-brand-dark: #0a3631;
+  --color-brand-soft: #e3efec;
   --color-spark: #ffc53d;
-  --color-surface: #f3f6f4;
-  --color-ink: #17211f;
+  --color-surface: #f4f6f5;
+  --color-ink: #14201d;
   --color-muted: #56645f;
-  --color-line: #cbd5d0;
+  --color-line: #dbe2df;
+  --color-field: #87958f;
   --color-danger: #b3261e;
+  --color-danger-soft: #fdeceb;
+  --color-warn: #7a4a00;
+  --color-warn-soft: #fff4d9;
+  --color-good: #17663a;
+  --color-good-soft: #e2f4e8;
+  --shadow-card: 0 1px 2px rgb(20 32 29 / 0.05), 0 4px 14px rgb(20 32 29 / 0.05);
 }
 
 @layer base {
+  html {
+    background: #e6ebe9;
+  }
   body {
-    @apply bg-surface text-ink antialiased;
+    @apply text-ink antialiased;
   }
   button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-spark);
+    outline: 3px solid #d99a00;
     outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 30 27 / 0.55);
   }
 }

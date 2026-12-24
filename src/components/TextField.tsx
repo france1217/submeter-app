@@ -23,7 +23,7 @@ export function TextField({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-base font-semibold">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
         {label}
       </label>
       <input
@@ -34,7 +34,7 @@ export function TextField({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={message ? `${id}-message` : undefined}
-        className={`min-h-14 w-full rounded-xl border-2 bg-white px-4 text-lg ${error ? 'border-danger' : 'border-line'} ${className}`}
+        className={`min-h-14 w-full rounded-xl border bg-white px-4 text-lg ${error ? 'border-danger' : 'border-field'} ${className}`}
       />
       {message && (
         <p

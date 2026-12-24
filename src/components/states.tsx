@@ -6,13 +6,19 @@ interface EmptyProps {
   title: string
   body: string
   action?: ReactNode
+  icon?: ReactNode
 }
 
-export function EmptyState({ title, body, action }: EmptyProps) {
+export function EmptyState({ title, body, action, icon }: EmptyProps) {
   return (
-    <div className="rounded-2xl border-2 border-dashed border-line px-5 py-10 text-center">
-      <h2 className="text-xl font-bold">{title}</h2>
-      <p className="mt-2 text-base text-muted">{body}</p>
+    <div className="rounded-2xl border border-line bg-white px-5 py-10 text-center shadow-card">
+      {icon && (
+        <div className="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-brand-soft text-brand">
+          {icon}
+        </div>
+      )}
+      <h2 className="text-lg font-bold">{title}</h2>
+      <p className="mx-auto mt-1.5 max-w-xs text-base text-pretty text-muted">{body}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
   )
@@ -38,7 +44,7 @@ export function ErrorState({
   onRetry,
 }: ErrorProps) {
   return (
-    <div role="alert" className="rounded-2xl border-2 border-danger bg-white px-5 py-8 text-center">
+    <div role="alert" className="m-4 rounded-2xl border border-danger bg-white px-5 py-8 text-center">
       <h2 className="text-xl font-bold text-danger">{title}</h2>
       <p className="mt-2 text-base">{body}</p>
       {onRetry && (
