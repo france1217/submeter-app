@@ -35,3 +35,8 @@ installing, offline use and the share menu do not work without it.
 - `src/db`: everything stored on the device (IndexedDB)
 - `src/services`: camera photos, bill image, sharing, loading rates
 - `src/strings.ts`: all Taglish wording
+
+## Demo data
+
+Import `demo/submeter-demo-backup.zip` in Settings to see the app with made-up rooms and bills.
+Importing replaces everything on the device, so do not do it over real data.
