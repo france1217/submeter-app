@@ -1,0 +1,19 @@
+{
+  "_note": "SAMPLE DATA ONLY. These are made-up numbers, not real provider rates. Replace them with rates from your provider's official announcement and set isSample to false.",
+  "rates": [
+    {
+      "provider": "SAMPLE Provider A",
+      "rate": 10,
+      "effectiveMonth": "2026-12",
+      "sourceUrl": "https://example.com/sample-rate-a",
+      "isSample": true
+    },
+    {
+      "provider": "SAMPLE Provider B",
+      "rate": 12.5,
+      "effectiveMonth": "2026-11",
+      "sourceUrl": "https://example.com/sample-rate-b",
+      "isSample": true
+    }
+  ]
+}

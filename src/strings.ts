@@ -1,4 +1,15 @@
+import type { RateDraftError } from './lib/rateDraft'
 import type { ParseError } from './lib/parse'
+
+const errors = {
+  empty: 'Kailangan itong lagyan.',
+  notANumber: 'Hindi ito valid na number. Hal. 1340.5',
+  negative: 'Bawal ang negative na number.',
+  tooManyDecimals: 'Sobra ang decimal places.',
+  tooLarge: 'Masyadong malaki ang number.',
+  mustBeAboveZero: 'Dapat mas mataas sa zero.',
+  mustBeWhole: 'Dapat buong number. Hal. 2',
+} satisfies Record<ParseError, string>
 
 /** All Taglish labels live here so wording is easy to change. */
 export const strings = {
@@ -55,18 +66,65 @@ export const strings = {
     lastReading: 'Huling reading',
     newReading: 'Bagong reading',
   },
-  errors: {
-    empty: 'Kailangan itong lagyan.',
-    notANumber: 'Hindi ito valid na number. Hal. 1340.5',
-    negative: 'Bawal ang negative na number.',
-    tooManyDecimals: 'Sobra ang decimal places.',
-    tooLarge: 'Masyadong malaki ang number.',
-    mustBeAboveZero: 'Dapat mas mataas sa zero.',
-    mustBeWhole: 'Dapat buong number. Hal. 2',
-  } satisfies Record<ParseError, string>,
+  errors,
   dates: {
     invalid: 'Pumili ng tamang petsa.',
     future: 'Hindi puwede ang petsang hindi pa dumarating.',
+  },
+  newReading: {
+    title: 'Bagong reading',
+    noRooms: 'Magdagdag muna ng kwarto bago maglagay ng reading.',
+    room: 'Kwarto',
+    chooseRoom: 'Pumili ng kwarto',
+    date: 'Petsa ng reading',
+    dateBeforePrevious: (date: string) => `Dapat hindi mas maaga sa huling reading (${date}).`,
+    previous: 'Nakaraang reading',
+    manualPrevious: 'Simula ng bagong metro (kWh)',
+    manualPreviousHint: 'Numero sa metro noong ikinabit o na-reset.',
+    current: 'Kasalukuyang reading (kWh)',
+    belowPrevious: (current: string, previous: string) =>
+      `Mas mababa ang ${current} kaysa nakaraang ${previous}, kaya hindi ito mase-save. I-check ang numero, o piliin sa ibaba kung napalitan ang metro.`,
+    meterReset: 'Pinalitan o na-reset ang metro',
+    meterResetNote: 'Konsumo lang sa bagong metro ang kasama sa bill na ito.',
+    computation: 'Computation',
+    formulaKwh: 'Kasalukuyan − nakaraan',
+    rateRow: 'Rate per kWh',
+    total: 'Babayaran',
+    save: 'I-save ang bill',
+  },
+  rate: {
+    legend: 'Rate per kWh',
+    options: { preset: 'Preset', custom: 'Custom', mainBill: 'Main bill' },
+    provider: 'Provider',
+    effective: 'Para sa',
+    source: 'Source',
+    sampleWarning: 'SAMPLE lang ito, hindi totoong rate. Huwag gamitin sa totoong singil.',
+    oldMonth: (month: string) => `Pang-${month} ang rate na ito, hindi ngayong buwan.`,
+    offline: 'Hindi makuha ang bagong listahan, kaya huling na-save na rates ang ipinapakita.',
+    unavailable: 'Hindi makuha ang preset rates. Mag-online o gumamit ng ibang option.',
+    customLabel: 'Rate (₱ per kWh)',
+    customHint: 'Hal. 13 o 13.0548',
+    mainTotal: 'Total ng main bill (₱)',
+    mainKwh: 'Total kWh ng main bill',
+    mainResult: 'Rate mula sa main bill',
+    errors: {
+      ...errors,
+      noPreset: 'Walang available na preset rate.',
+      invalidTotal: 'I-check ang total ng main bill.',
+      invalidKwh: 'I-check ang kWh ng main bill.',
+      zeroKwh: 'Hindi puwedeng zero ang kWh ng main bill.',
+      rateOutOfRange: 'Hindi makatotohanan ang lumabas na rate. I-check ang total at kWh.',
+    } satisfies Record<RateDraftError['reason'], string>,
+  },
+  photo: {
+    title: 'Litrato ng metro',
+    hint: 'Optional. Magsisilbing patunay ng reading.',
+    take: 'Kumuha',
+    upload: 'Mag-upload',
+    remove: 'Alisin ang litrato',
+    processing: 'Inihahanda ang litrato…',
+    failed: 'Hindi mabuksan ang litrato. Subukan ang ibang file (JPG o PNG).',
+    alt: 'Litrato ng metro',
   },
   settings: {
     title: 'Settings',
